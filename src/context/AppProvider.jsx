@@ -6,11 +6,14 @@ export default function AppProvider({children}) {
     const [storeInfo, setStoreInfo] = useState(null)
     const [coffee, setCoffee] = useState([])
     const [searchTerm, setSearchTerm] = useState("")
+    const [isAdmin, setIsAdmin] = useState(() => {
+        return localStorage.getItem("isAdminAuthenticated") === "true"
+    })
 
     useEffect(() => {
         fetch("http://localhost:5000/store_info")
         .then(response => {
-            if(!response) {
+            if(!response.ok) {
                 throw new Error("could not fetch store information")
             }
             return response.json()
@@ -20,7 +23,7 @@ export default function AppProvider({children}) {
 
         fetch("http://localhost:5000/coffee")
         .then(response => {
-            if(!response) {
+            if(!response.ok) {
                 throw new Error("could not fetch store information")
             }
             return response.json()
@@ -29,8 +32,24 @@ export default function AppProvider({children}) {
         .catch(error => console.log(error.message))    
     }, [])
 
+
+    const loginAdmin = (username, password) => {
+        console.log("LOGIN ATTEMPT - Username passed:", `"${username}"`, "Password passed:", `"${password}"`)
+        if(username === "admin" && password === "password") {
+            setIsAdmin(true)
+            localStorage.setItem("isAdminAuthenticated", "true")
+            return true
+        }
+        return false
+    }
+
+    const logoutAdmin = () => {
+        localStorage.removeItem("isAdminAuthenticated")
+        setIsAdmin(false)
+    }
+
     return (
-        <AppContext.Provider value={{ storeInfo, coffee, setCoffee ,searchTerm, setSearchTerm }}>
+        <AppContext.Provider value={{ storeInfo, coffee, setCoffee ,searchTerm, setSearchTerm, loginAdmin, logoutAdmin, isAdmin }}>
             {children}
         </AppContext.Provider>
     )
