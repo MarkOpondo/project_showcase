@@ -1,0 +1,43 @@
+.shopLayout {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: 0;
+    padding-top: 10vh;
+}
+
+.sidebar {
+    border-color: #d2b48c;
+    padding: 24px;
+    display: flex;
+    justify-content: center;
+}
+
+.catalogGrid {
+    width: 90%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: auto;
+    /* padding-top: 10vh; */
+}
+
+@media screen and (max-width: 600px){
+    .shopLayout {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        padding-top: 25vh;
+    }
+
+    .sidebar {
+    }
+
+    .catalogGrid {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+}
