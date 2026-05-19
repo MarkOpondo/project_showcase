@@ -1,0 +1,15 @@
+.Card {
+    margin: .5rem;
+    width: 15rem;
+    color: black;
+}
+
+@media screen and (max-width: 600px){
+    .Card {
+        width: 90%;
+        min-height: 10rem;
+        display: flex;
+        flex-direction: column;
+        padding: 1rem 3rem;
+    }
+}

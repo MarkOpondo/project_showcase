@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react"
 import { useAppData } from "../context/AppProvider"
 import { useNavigate } from "react-router-dom"
-
+import styles from "./Login.module.css"
+import Button from "react-bootstrap/Button"
 
 export default function Login(){
     const {loginAdmin, isAdmin} = useAppData()
@@ -42,10 +43,11 @@ export default function Login(){
     }
 
     return (
-        <form onSubmit={handleSubmit}>
+        <form className={styles.LoginForm} onSubmit={handleSubmit}>
             {error && <p style={{ color: "red", fontWeight: "bold"}}>{error}</p>}
 
             <input 
+                className={styles.LoginInput}
                 type="text" 
                 name="username"
                 placeholder="Username"
@@ -53,6 +55,7 @@ export default function Login(){
                 onChange={handleChange}
             />
             <input 
+                className={styles.LoginInput}
                 type="password" 
                 name="password"
                 placeholder="Password"
@@ -60,7 +63,7 @@ export default function Login(){
                 onChange={handleChange}
                 required
             />
-            <button type="submit" onClick={() => console.log("Login button clicked")}>Login</button>
+            <Button variant="primary" type="submit" onClick={() => console.log("Login button clicked")}>Login</Button>
         </form>
     )
 }

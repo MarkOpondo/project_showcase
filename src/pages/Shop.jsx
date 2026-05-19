@@ -1,6 +1,7 @@
 import { useAppData } from "../context/AppProvider";
 import CoffeeCard from "../components/CoffeeCard";
 import Search from "../components/Search";
+import styles from "./Shop.module.css"
 
 export default function Shop() {
     const {coffee, searchTerm} = useAppData()
@@ -12,21 +13,28 @@ export default function Shop() {
         return c.name?.toLowerCase().includes(searchTerm.toLowerCase())
     }) || []
 
+    console.log(styles, "where are the styles");
+
     return (
-        <>
-            <h1>Shop</h1>
-            <Search/>
-            {!displayedCoffee || displayedCoffee.length === 0
-                ?(<h1>No coffee available</h1>) 
-                : (
-                    displayedCoffee.map(c => (
-                        <CoffeeCard 
-                            key={c.id}
-                            {...c}
-                        />
-                    ))
-                )
-            }
-        </>
+        <div className={styles.shopLayout}>
+            <aside className={styles.sidebar}>
+                <Search/>
+            </aside>
+            <main className={styles.catalogGrid}>
+                {!displayedCoffee || displayedCoffee.length === 0
+                    ?(<h1>No coffee available</h1>) 
+                    : (
+                        displayedCoffee.map(c => (
+                            <CoffeeCard 
+                                key={c.id}
+                                {...c}
+                            />
+                        ))
+                    )
+                }
+            </main>
+
+        </div>
+
     )
 }

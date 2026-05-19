@@ -1,6 +1,8 @@
 import { useState } from "react"
 import { useAppData } from "../context/AppProvider"
 import CoffeeCard from "../components/CoffeeCard"
+import Button from "react-bootstrap/Button"
+import styles from "./AdminPortal.module.css"
 
 export default function Admin() {
     const {setCoffee, coffee, searchTerm} = useAppData()
@@ -61,8 +63,8 @@ export default function Admin() {
     
     return(
 
-        <>
-        <form onSubmit={handleSubmit}>
+        <div className={styles.AdminPortal}>
+        <form className={styles.AdminForm} onSubmit={handleSubmit}>
             <input 
                 type="text" 
                 name="name" 
@@ -99,9 +101,10 @@ export default function Admin() {
             />
             <br />
             <br />
-            <button type="submit">Submit</button>
+            <Button variant="primary" type="submit">Submit</Button>
         </form>
-        {!displayedCoffee || displayedCoffee.length === 0
+        <main>
+            {!displayedCoffee || displayedCoffee.length === 0
                 ?(<h1>No coffee available</h1>) 
                 : (
                     displayedCoffee.map(c => (
@@ -112,6 +115,8 @@ export default function Admin() {
                     ))
                 )
             }
-        </>
+        </main>
+
+        </div>
     )
 }

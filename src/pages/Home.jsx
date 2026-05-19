@@ -1,12 +1,13 @@
 import { useAppData } from "../context/AppProvider"
+import styles from "./Home.module.css"
 
 export default function Home() {
     const { storeInfo } = useAppData()
 
-    console.log(storeInfo);
+    // console.log(storeInfo);
 
     return (
-        <div>
+        <div className={styles.Home}>
             {!storeInfo || storeInfo.length === 0
                 ? (
                     <h1>Loading</h1>
@@ -14,8 +15,8 @@ export default function Home() {
                 : (
                     storeInfo.map(store => (
                         <div key={store.id}>
-                            <h1>{store.name}</h1>
-                            <p>{store.description}</p>
+                            <h1 className={styles.StoreName}>{store.name}</h1>
+                            <p className={styles.StoreDes}>{store.description}</p>
                         </div>                
                     ))
                 )
