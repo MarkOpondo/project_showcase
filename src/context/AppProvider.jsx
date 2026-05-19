@@ -5,6 +5,7 @@ const AppContext = createContext(null)
 export default function AppProvider({children}) {
     const [storeInfo, setStoreInfo] = useState(null)
     const [coffee, setCoffee] = useState([])
+    const [searchTerm, setSearchTerm] = useState("")
 
     useEffect(() => {
         fetch("http://localhost:5000/store_info")
@@ -29,7 +30,7 @@ export default function AppProvider({children}) {
     }, [])
 
     return (
-        <AppContext.Provider value={{ storeInfo, coffee }}>
+        <AppContext.Provider value={{ storeInfo, coffee, setCoffee ,searchTerm, setSearchTerm }}>
             {children}
         </AppContext.Provider>
     )
